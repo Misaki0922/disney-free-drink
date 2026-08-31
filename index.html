@@ -4,10 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d8586e">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="フリードリンク攻略">
-<link rel="manifest" href="manifest.webmanifest">
 <title>🥤 フリードリンク攻略｜9/22 TDL</title>
 <style>
 :root{
@@ -85,11 +81,8 @@ main{max-width:760px;margin:auto;padding:10px 11px 40px}
   <section id="home">
     <div class="panel">
       <input id="search" class="search" placeholder="🔎 ドリンク名・店舗名で検索">
-      <div class="filterline">エリア（タップで絞り込み）</div>
+      <div class="filterline">エリア</div>
       <div class="filters" id="areaFilters"></div>
-      <div style="display:flex;justify-content:flex-end;margin-top:5px">
-        <button class="chip" onclick="setArea('すべて')">条件をリセット</button>
-      </div>
       <div class="filterline">追加条件</div>
       <div class="checks">
         <button class="check" data-filter="special">⭐ 限定・特殊ドリンク</button>
@@ -228,11 +221,21 @@ function renderStores(){
  const arr=getFiltered();
  storeList.innerHTML=`<div class="count">${arr.length}店舗</div>`+(arr.length?arr.map((s)=>storeCard(s,stores.indexOf(s))).join(""):'<div class="empty">該当する店舗がありません</div>');
 }
+function isPetDrink(d){
+ return /\\(PET\\)|（PET）|PET/.test(d);
+}
+function isSpecialDrink(d){
+ return /スペシャル|スパークリング|フローズン|紫イモ|ギャラクティック|ベリーティー|ベリーチアーズ/.test(d);
+}
 function drinkData(){
  const map=new Map();
  getFiltered().forEach(s=>s[6].forEach(d=>{
-   if(quickTerm&&!d.includes(quickTerm))return;
-   if(!map.has(d))map.set(d,[]);
+   // ドリンク画面の追加条件は「店舗」ではなく「ドリンクそのもの」に適用
+   if(state.filters.has("pet") && !isPetDrink(d)) return;
+   if(state.filters.has("special") && !isSpecialDrink(d)) return;
+   if(quickTerm && !d.includes(quickTerm)) return;
+   if(state.q && !d.includes(state.q)) return;
+   if(!map.has(d)) map.set(d,[]);
    map.get(d).push(s);
  }));
  return [...map.entries()].sort((a,b)=>b[1].length-a[1].length);
@@ -240,7 +243,7 @@ function drinkData(){
 function renderDrinks(){
  const arr=drinkData();
  drinkList.innerHTML=`<div class="count">${arr.length}種類</div>`+(arr.length?arr.map(([d,ss],i)=>{
-   const special=/スペシャル|スパークリング|フローズン|紫イモ|ギャラクティック|ベリーティー|ベリーチアーズ/.test(d);
+   const special=isSpecialDrink(d);
    return `<div class="card ${special?"specialbox":""}"><div class="drinkrow">
     <span class="rank">${i+1}</span><div><div class="drinkname">${esc(d)}</div>
     <div class="where">${ss.map(s=>`<button onclick="openDetail(${stores.indexOf(s)})">${esc(s[1])}｜${esc(s[0])}</button>`).join("<br>")}</div></div>
@@ -302,12 +305,6 @@ document.querySelectorAll(".area-tab").forEach(b=>b.onclick=()=>{state.area=b.da
 document.getElementById("search").oninput=e=>{state.q=e.target.value.trim();quickTerm="";render()};
 document.querySelectorAll(".check").forEach(b=>b.onclick=()=>{const f=b.dataset.filter;state.filters.has(f)?state.filters.delete(f):state.filters.add(f);render()});
 render();
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
-}
 </script>
 </body>
 </html>
