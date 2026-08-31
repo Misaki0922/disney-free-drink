@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8586e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="フリードリンク攻略">
+<link rel="manifest" href="manifest.webmanifest">
+<title>🥤 フリードリンク攻略｜9/22 TDL</title>
+<style>
+:root{
+  --pink:#d8586e;--pink2:#f8e7eb;--cream:#fbf8f4;--card:#fff;--text:#302b28;
+  --muted:#746c66;--line:#e4d8cf;--blue:#377eaf;--green:#34785d;--orange:#c97920;
+  --shadow:0 2px 8px rgba(60,40,20,.06)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;font-size:14px;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer}
+header{background:var(--pink);color:white;padding:17px 15px 13px;position:sticky;top:0;z-index:30}
+.area-tabs{position:sticky;top:124px;z-index:28;background:#fff;border-bottom:1px solid var(--line);padding:7px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.area-tabs::-webkit-scrollbar{display:none}
+.area-tab{flex:0 0 auto;border:1px solid #d8cbc2;background:#fff;border-radius:8px;padding:7px 9px;color:#645c56;font-size:11px;font-weight:700}.area-tab.active{background:#f8e7eb;border-color:#d8586e;color:#9f4052}
+header h1{font-size:22px;line-height:1.2;margin:0 0 3px}header p{font-size:11px;margin:0;opacity:.96}
+.modebar{position:sticky;top:74px;z-index:29;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode{border:1px solid #d7cbc2;background:#fff;border-radius:10px;padding:9px 5px;font-weight:800;color:#6f6761}
+.mode.active{background:#322e2b;color:#fff;border-color:#322e2b}
+main{max-width:760px;margin:auto;padding:10px 11px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px;box-shadow:var(--shadow)}
+.search{width:100%;border:1px solid #d9cbc1;border-radius:9px;padding:10px 11px;background:#fff}
+.filters{display:flex;gap:6px;overflow:auto;padding:8px 0 2px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid #d8cbc2;background:#fff;border-radius:999px;padding:6px 10px;color:#645c56}
+.chip.active{background:var(--pink2);border-color:var(--pink);color:#9f4052;font-weight:800}
+.filterline{font-size:12px;font-weight:800;margin-top:9px;color:#665e58}
+.checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.check{border:1px solid #ddd1c8;background:#fff;border-radius:8px;padding:6px 8px}.check.on{background:#edf5fb;border-color:#9ec7e4;color:#286a98;font-weight:700}
+.title{font-size:18px;font-weight:900;margin:16px 2px 6px}.sub{font-size:12px;color:var(--muted);margin:0 2px 9px}
+.count{font-size:12px;color:var(--muted);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;margin:8px 0;box-shadow:var(--shadow)}
+.cardbtn{all:unset;display:block;width:100%;padding:11px;cursor:pointer}
+.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-size:16px;font-weight:900;line-height:1.3}.area{font-size:10px;background:#f0e3d0;color:#81541c;border-radius:5px;padding:3px 6px;white-space:nowrap}
+.meta{font-size:11px;color:var(--muted);margin-top:4px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:10px;border-radius:999px;padding:3px 7px;background:#eaf5fc;color:#2d729f}.tag.green{background:#eaf5ee;color:#33745a}.tag.gray{background:#f0eeec;color:#777}.tag.orange{background:#fff1df;color:#a76013}
+.preview{font-size:12px;margin-top:7px;color:#514a45}.preview b{color:#9b5b14}
+.star{border:0;background:none;font-size:20px;line-height:1;color:#aaa;padding:0}.star.on{color:#e0a22d}
+.drinkrow{display:grid;grid-template-columns:34px 1fr auto;gap:7px;align-items:start;padding:10px 2px;border-bottom:1px solid #eee6e0}.drinkrow:last-child{border-bottom:0}
+.rank{background:#8a8580;color:white;border-radius:5px;text-align:center;font-size:10px;padding:3px 2px}
+.drinkname{font-weight:850}.where{font-size:11px;color:#4e765f;margin-top:3px}.where button{border:0;background:none;padding:0;color:inherit;text-align:left}
+.storecount{font-size:10px;color:#8a817b;white-space:nowrap}
+.specialbox{border-left:4px solid var(--orange);padding-left:8px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;text-align:left;font-weight:750}
+.hidden{display:none!important}.detail{display:none}.back{border:0;background:none;color:#8c5260;font-weight:800;padding:0 0 10px}
+.detail h2{font-size:21px;margin:0}.detail h3{font-size:15px;margin:16px 0 7px;border-left:4px solid var(--pink);padding-left:7px}
+.list{margin:0;padding-left:20px}.list li{margin:2px 0}
+.linkbtn{border:1px solid #d9cbc1;background:#fff;border-radius:8px;padding:7px 9px;margin:4px 4px 0 0}
+.notice{font-size:11px;color:#776e68;background:#f7f1eb;border-radius:8px;padding:8px;margin-top:10px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:40;display:grid;grid-template-columns:1fr 1fr 1fr;max-width:760px;margin:auto}
+.bottomnav button{border:0;background:#fff;padding:8px 3px 7px;color:#746c66;font-size:11px}.bottomnav button b{display:block;font-size:18px;line-height:1.1}.bottomnav button.active{color:var(--pink);font-weight:800}
+.toast{position:fixed;left:50%;bottom:60px;transform:translateX(-50%);background:#333;color:#fff;border-radius:999px;padding:8px 13px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:50}.toast.show{opacity:1}
+@media(min-width:600px){main{padding-left:16px;padding-right:16px}.quick{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🥤 フリードリンク攻略</h1>
+  <p>2026/9/22（火） 東京ディズニーランド｜ワンダフルバケーション特典</p>
+</header>
+
+<div class="modebar">
+  <button class="mode active" id="drinkModeBtn">🥤 ドリンクから探す</button>
+  <button class="mode" id="storeModeBtn">🏪 お店から探す</button>
+</div>
+<div class="area-tabs" id="areaTabs">
+  <button class="area-tab active" data-area="すべて">すべて</button>
+  <button class="area-tab" data-area="ワールドバザール">🏰 ワールドバザール</button>
+  <button class="area-tab" data-area="アドベンチャーランド">🌴 アドベンチャーランド</button>
+  <button class="area-tab" data-area="ウエスタンランド">🌵 ウエスタンランド</button>
+  <button class="area-tab" data-area="クリッターカントリー">🌿 クリッターカントリー</button>
+  <button class="area-tab" data-area="ファンタジーランド">🏰 ファンタジーランド</button>
+  <button class="area-tab" data-area="トゥーンタウン">🎨 トゥーンタウン</button>
+  <button class="area-tab" data-area="トゥモローランド">🚀 トゥモローランド</button>
+</div>
+
+<main>
+  <section id="home">
+    <div class="panel">
+      <input id="search" class="search" placeholder="🔎 ドリンク名・店舗名で検索">
+      <div class="filterline">エリア（タップで絞り込み）</div>
+      <div class="filters" id="areaFilters"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:5px">
+        <button class="chip" onclick="setArea('すべて')">条件をリセット</button>
+      </div>
+      <div class="filterline">追加条件</div>
+      <div class="checks">
+        <button class="check" data-filter="special">⭐ 限定・特殊ドリンク</button>
+        <button class="check" data-filter="pet">🧴 ペットボトル</button>
+        <button class="check" data-filter="seat">🪑 座席あり</button>
+        <button class="check" data-filter="mobile">📱 モバイルオーダー</button>
+        <button class="check" data-filter="food">🍴 フードあり</button>
+        <button class="check" data-filter="open">🕐 9/22営業</button>
+      </div>
+    </div>
+
+    <div id="drinkView">
+      <div class="title">「これが飲みたい」から探す</div>
+      <div class="sub">飲みたいドリンクを選ぶと、フリードリンク対象店舗だけが出ます。</div>
+      <div class="panel quick">
+        <button onclick="quickDrink('限定')">⭐ 限定・特殊<br><small>ここでしか狙えないもの</small></button>
+        <button onclick="quickDrink('ペットボトル')">🧴 ペットボトル<br><small>持ち歩き重視</small></button>
+        <button onclick="quickDrink('コーヒー')">☕ コーヒー系</button>
+        <button onclick="quickDrink('紅茶')">🫖 紅茶・ティー系</button>
+      </div>
+      <div id="drinkList"></div>
+    </div>
+
+    <div id="storeView" class="hidden">
+      <div class="title">フリードリンクで寄れるお店</div>
+      <div class="sub">ここに載っている店舗はすべてフリードリンク対象。お店を選んで、そこで飲むもの＋食べるものを決めます。</div>
+      <div id="storeList"></div>
+    </div>
+  </section>
+
+  <section id="detail" class="panel detail"></section>
+</main>
+
+<nav class="bottomnav">
+  <button id="bottomDrink" class="active"><b>🥤</b>ドリンク</button>
+  <button id="bottomStore"><b>🏪</b>お店</button>
+  <button id="bottomFav"><b>⭐</b>お気に入り</button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<script>
+const stores = [
+["リフレッシュメントコーナー","ワールドバザール","9:00–21:00","約150席",1,1,["コーヒー","ホットココア","アイスコーヒー","アイスウーロン茶","アイスティー","コカ・コーラ","コーラゼロ","スプライト","ファンタゴールデンサイダー","オレンジ","ミルク","スペシャルドリンク（紫イモ、ミルク、コーヒーゼリー）"],["ホットドッグ","フレンチフライポテト","チキンナゲット"],1],
+["グレートアメリカン・ワッフルカンパニー","ワールドバザール","9:00–20:30","約140席",1,1,["コーヒー","アイスコーヒー","紅茶","アイスティー","オレンジ","アップル","ミルク"],["ミッキーワッフル"],1],
+["スウィートハート・カフェ","ワールドバザール","9:00–21:00","約90席",0,1,["コーヒー","紅茶","アイスコーヒー","カフェラテ","アイスカフェラテ","アイスティー","アップル・ミルク","はちみつ・生茶・キリンレモン（PET）"],["パン・サンドイッチ","ペイストリー"],1],
+["アイスクリームコーン","ワールドバザール","9:30–20:00","屋外席",0,1,["コーヒー","ホットココア","アイスコーヒー","アイスウーロン茶"],["アイスクリーム","サンデー"],1],
+["カフェ・オーリンズ","アドベンチャーランド","9:45–18:30","約180席",1,1,["紅茶","ウーロン茶","アイスウーロン茶","コカ・コーラ","オレンジ","キリンレモン","アイス紫イモカフェラテ"],["クレープ","軽食"],1],
+["ボイラールーム・バイツ","アドベンチャーランド","9:30–19:30","約150席",1,1,["コーヒー","ウーロン茶","コカ・コーラ","ファンタゴールデンサイダー","オレンジ","ミルク"],["軽食","スナック"],1],
+["スキッパーズ・ギャレー","アドベンチャーランド","10:00–20:00","席なし",1,0,["キリン生茶（PET）","コカ・コーラ（PET）"],["軽食"],1],
+["チャイナボイジャー","アドベンチャーランド","9:45–20:00","約230席（屋内席あり）",0,1,["ウーロン茶","ジャスミン茶","アイスウーロン茶","コカ・コーラ","ファンタレモン","オレンジ"],["ラーメン","中華系フード"],1],
+["ザ・ガゼーボ","アドベンチャーランド","10:00–19:00","約90席",0,1,["コカ・コーラ","キリンレモン","オレンジ","アイスコーヒー","アイスウーロン茶","スパークリングゼリードリンク（コカ・コーラ＆ストロベリー）"],["軽食","スナック"],1],
+["ロイヤルストリート・ベランダ","アドベンチャーランド","11:00–19:00","約20席",0,1,["キリンレモン","キリンオレンジ","午後の紅茶 アップルティーソーダ"],["軽食"],1],
+["ハングリーベア・レストラン","ウエスタンランド","10:00–20:30","約690席（屋内席あり）",1,1,["ウーロン茶","アイスウーロン茶","コカ・コーラ","ファンタレモン","オレンジ","ミルク"],["カレー","ライス","サラダ"],1],
+["キャンプ・ウッドチャック・キッチン","ウエスタンランド","10:30–18:30","約400席（屋内席あり）",1,1,["コーヒー","紅茶","ウーロン茶","アイスコーヒー","アイスウーロン茶","コカ・コーラ","ファンタゴールデンサイダー","キリンレモン","オレンジ","ミルク","スペシャルドリンク（紫イモ、ミルク、コーヒーゼリー）"],["サンドイッチ","フライドポテト","軽食"],1],
+["グランマ・サラのキッチン","クリッターカントリー","10:00–19:00","約480席（屋内席あり）",1,1,["コーヒー","紅茶","アイスコーヒー","アイスウーロン茶","コカ・コーラ","キリンレモン","オレンジ","ミルク","スパークリングゼリードリンク（コカ・コーラ＆ストロベリー）"],["洋食","オムライス","シチュー"],1],
+["ラケッティのラクーンサルーン","クリッターカントリー","10:30–17:00","席なし",1,0,["コーヒー","紅茶","ウーロン茶","コカ・コーラ","カルピス","オレンジ"],["軽食","スナック"],1],
+["キャプテンフックス・ギャレー","ファンタジーランド","10:00–19:45","約230席",1,1,["コーヒー","アイスコーヒー","紅茶","アイスウーロン茶","コカ・コーラ","ファンタゴールデンサイダー","オレンジ","午後の紅茶 アップルティーソーダ","ミルク","スパークリングゼリードリンク（ライチー、パイナップル、バタフライピー）"],["ピザ","ポテト","軽食"],1],
+["トルバドールタバン","ファンタジーランド","11:00–16:30","席なし",1,0,["オレンジ","コカ・コーラ","午後の紅茶 アップルティーソーダ","スペシャルスムージー（スウィートポテト＆コーヒーゼリー）"],["スナック","スペシャルスムージー"],1],
+["ラ・タベルヌ・ド・ガストン","ファンタジーランド","9:00–20:00","約130席（屋内席あり）",0,1,["コーヒー","ウーロン茶","アイスコーヒー","アイスティー","コカ・コーラ","オレンジ","ベリーチアーズ","スペシャルベリーティーチアーズ"],["クロワッサン","スープ","軽食"],1],
+["マジカルマーケット","ファンタジーランド","10:00–18:30","席なし",0,0,["い・ろ・は・す（PET）","麦茶（PET）"],["スナック"],1],
+["ヒューイ・デューイ・ルーイのグッドタイム・カフェ","トゥーンタウン","9:30–18:30","約420席",1,1,["コーヒー","アイスコーヒー","ウーロン茶","アイスウーロン茶","コカ・コーラ","オレンジ","午後の紅茶 アップルティーソーダ","アップルジュース・ミルク","スパークリングゼリードリンク（コカ・コーラ＆ストロベリー）"],["チキンパオ","エビカツサンド","フライドポテト"],1],
+["トゥモローランド・テラス","トゥモローランド","9:30–20:00","約1360席（屋内席あり）",1,1,["コーヒー","アイスコーヒー","紅茶","アイスウーロン茶","コカ・コーラ","コーラゼロ","スプライト","ファンタゴールデンサイダー","オレンジ","ミルク"],["ハンバーガー","フライドポテト","サイドメニュー"],1],
+["プラズマ・レイズ・ダイナー","トゥモローランド","9:00–20:30","約860席（屋内席あり）",1,1,["コーヒー","ウーロン茶","アイスコーヒー","アイスティー","コカ・コーラ","オレンジ","ファンタメロン","スパークリングゼリードリンク（コカ・コーラ＆ストロベリー）"],["ライスボウル","サイドメニュー"],1],
+["ソフトランディング","トゥモローランド","10:30–18:00","席なし",0,0,["キリン生茶（PET）","アクエリアス（PET）","ギャラクティック・ブリーズ","フローズンドリンク（メロン）"],["アイスクリーム","スナック"],1]
+];
+
+const actualFood = {
+"リフレッシュメントコーナー":["ホットドッグ ¥500","フレンチフライポテト ¥280","チキンナゲット ¥400"],
+"グレートアメリカン・ワッフルカンパニー":["ミッキーワッフル、ホイップとメイプルソース ¥800"],
+"スウィートハート・カフェ":["マイクメロンパン(クリーム入り) ¥500","チーズハンバーグデニッシュ ¥500","明太子＆チーズフォカッチャ ¥400","ツナ＆コーンフォカッチャ ¥400","バナナ＆クルミマフィン ¥380","レモンティー＆ラズベリーマフィン ¥380","クリームチーズ・ブラウニー ¥400","ミッキーシナモンロール ¥500","クイニーアマン ¥400"],
+"アイスクリームコーン":["アイスクリーム＆フローズンデザート各種 ¥400"],
+"カフェ・オーリンズ":["冷製ガンボスープ ¥800","スパイシーハリッサソース ¥110","ガーリックシュリンプソース ¥110"],
+"ボイラールーム・バイツ":["いなりソーセージドッグ ¥600","シェイブアイス（トロピカルフルーツ＆ティーゼリー） ¥600"],
+"スキッパーズ・ギャレー":["テリヤキチキンレッグ ¥800"],
+"チャイナボイジャー":["ブラックペッパーポーク麺 ¥1,300","チキンと海老の白湯麺 ¥1,300","メンマ ¥150","白髪ねぎ ¥150","豚角煮ライス ¥450","蒸し餃子 ¥460","お子様セット ¥780"],
+"ザ・ガゼーボ":["骨付きソーセージ ¥400","ドナルドダックアイス（マンゴー） ¥500"],
+"ロイヤルストリート・ベランダ":["スパイストルティーヤチップス（チーズ＆アボカド味） ¥300"],
+"ハングリーベア・レストラン":["チキンカレー 甘口または中辛 ¥900","ポークカツカレー 甘口または中辛 ¥1,100","ハングリーベア・カレー 甘口または中辛 ¥1,200","カップサラダ ¥360","タンドーリチキン（1ピース） ¥400","チーズ（30g） ¥180","ポークカツ ¥500","とんがりコーン ¥220","リトルハングリーベア・セット ¥780"],
+"キャンプ・ウッドチャック・キッチン":["おにぎりサンド（牛カルビ） ¥710","スモークターキーレッグ ¥1,200","コンボ・ボウル ¥900","フレンチフライポテト ¥280","ミックスサラダ ¥780","クレームブリュレ風チュロス ¥600"],
+"グランマ・サラのキッチン":["チキンとエビのアソートプレート ¥1,480","カップサラダ ¥360","クレームブリュレ風チュロス ¥600","お子様セット ¥940"],
+"ラケッティのラクーンサルーン":["ソフトクリーム（チョコレート／ミルク／ミックス）各 ¥500","クリッターサンデー ¥800","ミッキーチュロス（シナモン） ¥500"],
+"キャプテンフックス・ギャレー":["おすすめピザセット 単品 ¥680／セット ¥960","シーフードピザ 単品 ¥600","ベーコンとパイナップルのピザ 単品 ¥550","カップサラダ ¥360","ベイクドチーズポテト ¥400"],
+"トルバドールタバン":["フードは基本なし（ドリンクバー）"],
+"ラ・タベルヌ・ド・ガストン":["アソートプレート 単品 ¥1,280","ハンターズ・パイ（ビーフストロガノフ） 単品 ¥880","ミックスサラダ ¥780","オニオンハッシュドポテト ¥440"],
+"マジカルマーケット":["いなりソーセージドッグ ¥600","ミッキーアイスバー（トロピカルフルーツ） ¥400","ティラミス・クッキーサンドアイス ¥400","マスカットアイス ¥400"],
+"ヒューイ・デューイ・ルーイのグッドタイム・カフェ":["テリヤキチキンパオ（エッグ＆BBQソース） 単品 ¥700","ミッキーピザ（ベーコン＆バジル） 単品 ¥750","フライドフィッシュパオ（チーズ＆タルタルソース） 単品 ¥700","フレンチフライポテト ¥360","骨付きソーセージ ¥400","スプリングロール（エッグ＆シュリンプ） ¥380"],
+"トゥモローランド・テラス":["BLTチーズバーガー 単品 ¥750","フライドチキンバーガー（タルタルソース） 単品 ¥750","カップサラダ ¥360","チキンナゲット ¥400","フレンチフライポテト ¥280","ミッキーチュロス（シナモン） ¥500"],
+"プラズマ・レイズ・ダイナー":["骨付きチキンとハッシュドビーフライス（牛カルビ、エッグ） 単品 ¥1,200","エビフライとハッシュドビーフライス（牛カルビ、エッグ） 単品 ¥1,200","チキンテンダーとチーズフライ ¥650","カップサラダ ¥360","フレンチフライポテト ¥280","テリヤキチキンレッグ ¥800","リトルグリーンまん ¥550","キッズ・プラズマセット ¥940"],
+"ソフトランディング":["マスカットアイス ¥400","バナナ＆クルミマフィン ¥380","ドナルドダックアイス（マンゴー） ¥500"]
+};
+const specials=[
+["スペシャルドリンク（紫イモ、ミルク、コーヒーゼリー）",["リフレッシュメントコーナー","キャンプ・ウッドチャック・キッチン"],"¥750"],
+["スパークリングゼリードリンク（コカ・コーラ＆ストロベリー）",["ザ・ガゼーボ","グランマ・サラのキッチン","ヒューイ・デューイ・ルーイのグッドタイム・カフェ","プラズマ・レイズ・ダイナー"],"¥750"],
+["スペシャルベリーティーチアーズ（グレープ＆ラズベリー）",["ラ・タベルヌ・ド・ガストン"],"¥750"],
+["アイス紫イモカフェラテ",["カフェ・オーリンズ"],"¥880"],
+["スペシャルスムージー（スウィートポテト＆コーヒーゼリー）",["トルバドールタバン"],"¥750"],
+["スパークリングゼリードリンク（ライチー、パイナップル、バタフライピー）",["キャプテンフックス・ギャレー"],"¥750"],
+["ギャラクティック・ブリーズ／フローズンドリンク（メロン）",["ソフトランディング"],"期間限定"]
+];
+
+const areas=["すべて",...new Set(stores.map(s=>s[1]))];
+let state={mode:"drink",area:"すべて",q:"",filters:new Set(),fav:new Set()};
+let quickTerm="";
+
+function getFiltered(){
+ return stores.filter(s=>{
+   const [name,a,time,seats,mobile,seat,drinks,food,open]=s;
+   if(state.area!=="すべて"&&a!==state.area)return false;
+   if(state.q&&!([name,a,...drinks,...food].join(" ").includes(state.q)))return false;
+   if(state.filters.has("mobile")&&!mobile)return false;
+   if(state.filters.has("seat")&&!seat)return false;
+   if(state.filters.has("food")&&!food.length)return false;
+   if(state.filters.has("open")&&!open)return false;
+   if(state.filters.has("pet")&&!drinks.some(d=>d.includes("PET")))return false;
+   if(state.filters.has("special")&&!drinks.some(d=>d.includes("スペシャル")||d.includes("スパークリング")||d.includes("フローズン")||d.includes("紫イモ")||d.includes("ギャラクティック")||d.includes("ベリーティー")||d.includes("ベリーチアーズ")))return false;
+   if(quickTerm&& !drinks.some(d=>d.includes(quickTerm)))return false;
+   return true;
+ });
+}
+function esc(x){return x.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function renderFilters(){
+ document.querySelectorAll(".area-tab").forEach(b=>b.classList.toggle("active",b.dataset.area===state.area)); areaFilters.innerHTML=areas.map(a=>`<button class="chip ${state.area===a?"active":""}" onclick="setArea('${esc(a)}')">${esc(a)}</button>`).join("");
+ document.querySelectorAll(".check").forEach(b=>b.classList.toggle("on",state.filters.has(b.dataset.filter)));
+}
+function storeCard(s,i){
+ const [name,a,time,seats,mobile,seat,drinks,food]=s; const realFood=actualFood[name]||food;
+ const fav=state.fav.has(i);
+ return `<div class="card"><div class="cardbtn" onclick="openDetail(${i})">
+   <div class="cardtop"><div class="name">${esc(name)}</div><div><span class="area">${esc(a)}</span> <button class="star ${fav?"on":""}" onclick="event.stopPropagation();toggleFav(${i})">${fav?"★":"☆"}</button></div></div>
+   <div class="meta">${time}　｜　${esc(seats)}</div>
+   <div class="tags"><span class="tag">🥤 フリードリンク</span>${mobile?'<span class="tag">📱 モバオダ○</span>':'<span class="tag gray">📱 モバオダ×</span>'}${seat?'<span class="tag green">🪑 座席あり</span>':'<span class="tag gray">🪑 席なし</span>'}${drinks.some(d=>d.includes("PET"))?'<span class="tag orange">🧴 PET</span>':''}</div>
+   <div class="preview">🍴 <b>フード：</b>${realFood.slice(0,4).map(esc).join("　／　")}</div>
+ </div></div>`;
+}
+function renderStores(){
+ const arr=getFiltered();
+ storeList.innerHTML=`<div class="count">${arr.length}店舗</div>`+(arr.length?arr.map((s)=>storeCard(s,stores.indexOf(s))).join(""):'<div class="empty">該当する店舗がありません</div>');
+}
+function drinkData(){
+ const map=new Map();
+ getFiltered().forEach(s=>s[6].forEach(d=>{
+   if(quickTerm&&!d.includes(quickTerm))return;
+   if(!map.has(d))map.set(d,[]);
+   map.get(d).push(s);
+ }));
+ return [...map.entries()].sort((a,b)=>b[1].length-a[1].length);
+}
+function renderDrinks(){
+ const arr=drinkData();
+ drinkList.innerHTML=`<div class="count">${arr.length}種類</div>`+(arr.length?arr.map(([d,ss],i)=>{
+   const special=/スペシャル|スパークリング|フローズン|紫イモ|ギャラクティック|ベリーティー|ベリーチアーズ/.test(d);
+   return `<div class="card ${special?"specialbox":""}"><div class="drinkrow">
+    <span class="rank">${i+1}</span><div><div class="drinkname">${esc(d)}</div>
+    <div class="where">${ss.map(s=>`<button onclick="openDetail(${stores.indexOf(s)})">${esc(s[1])}｜${esc(s[0])}</button>`).join("<br>")}</div></div>
+    <span class="storecount">${ss.length}店</span>
+   </div></div>`;
+ }).join(""):'<div class="empty">該当するドリンクがありません</div>');
+}
+function renderFav(){
+ const ids=[...state.fav];
+ drinkList.innerHTML=ids.length?ids.map(i=>storeCard(stores[i],i)).join(""):'<div class="empty">お気に入り店舗はまだありません。☆を押して保存できます。</div>';
+}
+function render(){
+ renderFilters();
+ if(state.mode==="drink"){drinkView.classList.remove("hidden");storeView.classList.add("hidden");renderDrinks();}
+ else {drinkView.classList.add("hidden");storeView.classList.remove("hidden");renderStores();}
+}
+function setArea(a){state.area=a;render()}
+function setMode(m){
+ state.mode=m;quickTerm="";
+ drinkModeBtn.classList.toggle("active",m==="drink");storeModeBtn.classList.toggle("active",m==="store");
+ bottomDrink.classList.toggle("active",m==="drink");bottomStore.classList.toggle("active",m==="store");bottomFav.classList.remove("active");
+ closeDetail();render();
+}
+function quickDrink(term){
+ state.mode="drink";state.q="";search.value="";state.filters.delete("special");state.filters.delete("pet");
+ quickTerm=term==="限定"?"スペシャル":term==="ペットボトル"?"PET":term;
+ setMode("drink");
+ if(term==="限定"){state.filters.add("special");quickTerm=""}
+ if(term==="ペットボトル"){state.filters.add("pet");quickTerm=""}
+ render();
+}
+function toggleFav(i){state.fav.has(i)?state.fav.delete(i):state.fav.add(i);render();toast(state.fav.has(i)?"お気に入りに追加":"お気に入りから削除")}
+function openDetail(i){
+ const s=stores[i], [name,a,time,seats,mobile,seat,drinks,food]=s; const realFood=actualFood[name]||food;
+ home.classList.add("hidden");detail.style.display="block";
+ const related=drinks.map((d,di)=>`<button class="linkbtn" onclick="findDrink('${esc(d)}')">${esc(d)}</button>`).join("");
+ detail.innerHTML=`<button class="back" onclick="closeDetail()">← 一覧に戻る</button>
+ <div class="cardtop"><h2>${esc(name)}</h2><button class="star ${state.fav.has(i)?"on":""}" onclick="toggleFav(${i});openDetail(${i})">${state.fav.has(i)?"★":"☆"}</button></div>
+ <div class="meta">📍 ${esc(a)}　${time}　｜　${esc(seats)}</div>
+ <div class="tags"><span class="tag">🥤 フリードリンク対象</span>${mobile?'<span class="tag">📱 モバイルオーダー○</span>':'<span class="tag gray">📱 モバイルオーダー×</span>'}${seat?'<span class="tag green">🪑 座席あり</span>':'<span class="tag gray">🪑 席なし</span>'}</div>
+ <h3>🥤 この店で飲めるもの</h3><ul class="list">${drinks.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+ <h3>🍴 フード</h3><ul class="list">${realFood.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+ <h3>🔎 このドリンクを他の店でも探す</h3><div>${related}</div>
+ <div class="notice">※フリードリンク対象店舗・ドリンク情報は今回いただいた9/22用資料を反映。フードは東京ディズニーリゾート公式メニューを2026/8/30時点で確認し、9/22に販売期間が残るもの・通年メニューを中心に掲載しています。販売終了予定が9/14の季節商品は除外。営業時間は当日アプリで確認してください。</div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function findDrink(d){
+ closeDetail();state.mode="drink";state.q=d;search.value=d;setMode("drink");
+}
+function closeDetail(){detail.style.display="none";home.classList.remove("hidden")}
+function toast(t){toastEl.textContent=t;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),1200)}
+const toastEl=document.getElementById("toast");
+document.getElementById("drinkModeBtn").onclick=()=>setMode("drink");
+document.getElementById("storeModeBtn").onclick=()=>setMode("store");
+document.getElementById("bottomDrink").onclick=()=>setMode("drink");
+document.getElementById("bottomStore").onclick=()=>setMode("store");
+document.getElementById("bottomFav").onclick=()=>{state.mode="drink";drinkModeBtn.classList.remove("active");storeModeBtn.classList.remove("active");bottomDrink.classList.remove("active");bottomStore.classList.remove("active");bottomFav.classList.add("active");home.classList.remove("hidden");detail.style.display="none";drinkView.classList.remove("hidden");storeView.classList.add("hidden");renderFav()};
+document.querySelectorAll(".area-tab").forEach(b=>b.onclick=()=>{state.area=b.dataset.area;document.querySelectorAll(".area-tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("search").oninput=e=>{state.q=e.target.value.trim();quickTerm="";render()};
+document.querySelectorAll(".check").forEach(b=>b.onclick=()=>{const f=b.dataset.filter;state.filters.has(f)?state.filters.delete(f):state.filters.add(f);render()});
+render();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>

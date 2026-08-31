@@ -1,0 +1,10 @@
+{
+  "name": "🥤 フリードリンク攻略｜9/22 TDL",
+  "short_name": "フリードリンク攻略",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf8f4",
+  "theme_color": "#d8586e",
+  "lang": "ja",
+  "description": "2026年9月22日 東京ディズニーランド用フリードリンク検索ツール"
+}
